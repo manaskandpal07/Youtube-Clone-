@@ -5,26 +5,31 @@ import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
     const { authenticate } = useAuth();
     const navigate = useNavigate();
 
     const submit = async (e) => {
         e.preventDefault();
+        setLoading(true);
+        setError('');
         try {
             await authenticate('login', Object.fromEntries(new FormData(e.target)));
             navigate('/');
-        } catch {
-            setError('Login failed. Check your email and password.');
+        } catch (err) {
+            setError(err?.response?.data?.message || 'Login failed. Check your email and password.');
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
-        <form className="form" onSubmit={submit}>
+        <form className="form" onSubmit={submit} autoComplete="off">
             <h2>Login</h2>
-            <input name="email" type="email" placeholder="Email" required />
-            <input name="password" type="password" placeholder="Password" required />
+            <input name="email" type="email" placeholder="Email" required autoComplete="username" />
+            <input name="password" type="password" placeholder="Password" required autoComplete="current-password" />
             {error && <p className="error">{error}</p>}
-            <button>Login</button>
+            <button disabled={loading}>{loading ? 'Logging in...' : 'Login'}</button>
             <Link to="/register">Create an account</Link>
         </form>
     );
