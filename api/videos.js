@@ -21,7 +21,20 @@ export default async function handler(req, res) {
             .populate('owner', 'name')
             .sort('-createdAt');
 
-        res.status(200).json(videos);
+        const publicVideos = videos.map((video) => {
+            const item = video.toObject();
+            for (const field of ['videoUrl', 'thumbnailUrl']) {
+                if (typeof item[field] === 'string') {
+                    item[field] = item[field].replace(
+                        /^https?:\/\/(?:localhost|127\.0\.0\.1):\d+\/uploads\//,
+                        '/uploads/'
+                    );
+                }
+            }
+            return item;
+        });
+
+        res.status(200).json(publicVideos);
     } catch (error) {
         res.status(500).json({
             message: 'Failed to load videos',

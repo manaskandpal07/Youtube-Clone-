@@ -13,8 +13,7 @@ dist/
 **/dist/
 .vercel/
 
-# Uploads and runtime files
-backend/uploads/
+# Runtime files
 *.log
 .vercel
 .env*.local
