@@ -20,6 +20,10 @@ export default async function handler(req, res) {
 
         res.status(200).json(videos);
     } catch (error) {
-        res.status(500).json({ message: 'Failed to load videos' });
+        res.status(500).json({
+            message: 'Failed to load videos',
+            error: error?.name || 'UnknownError',
+            code: error?.code
+        });
     }
 }
