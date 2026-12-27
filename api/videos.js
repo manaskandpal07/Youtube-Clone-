@@ -1,5 +1,6 @@
 import connectDB from '../backend/src/config/db.js';
 import Video from '../backend/src/models/Video.js';
+import '../backend/src/models/User.js';
 
 export default async function handler(req, res) {
     if (req.method !== 'GET') {
