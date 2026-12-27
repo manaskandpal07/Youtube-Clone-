@@ -16,3 +16,5 @@ dist/
 # Uploads and runtime files
 backend/uploads/
 *.log
+.vercel
+.env*.local
