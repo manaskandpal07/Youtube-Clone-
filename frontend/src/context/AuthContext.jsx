@@ -10,10 +10,21 @@ export function AuthProvider({ children }) {
 
     // type is 'login' or 'register'
     const authenticate = async (type, form) => {
-        const { data } = await api.post(`/auth/${type}`, form);
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('user', JSON.stringify(data.user));
-        setUser(data.user);
+        let lastError;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+                const { data } = await api.post(`/auth/${type}`, form);
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                setUser(data.user);
+                return data.user;
+            } catch (error) {
+                lastError = error;
+                if (error?.response?.status !== 500 || attempt === 3) break;
+                await new Promise((resolve) => setTimeout(resolve, 700 * attempt));
+            }
+        }
+        throw lastError;
     };
 
     const logout = () => {
