@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+**/node_modules/
+**/node_modules.old/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+**/dist/
+.vercel/
+
+# Uploads and runtime files
+backend/uploads/
+*.log

@@ -1,0 +1,342 @@
+/* Poore app ki styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, Arial, sans-serif;
+    background: #fff;
+    color: #0f0f0f;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Upar ka navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 16px;
+    background: #fff;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #0f0f0f;
+    font-size: 20px;
+}
+
+.icon-btn:hover {
+    background: #f2f2f2;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo-badge {
+    background: #e62117;
+    color: #fff;
+    font-size: 11px;
+    border-radius: 7px;
+    padding: 4px 9px;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 560px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    border-radius: 20px 0 0 20px;
+    padding: 9px 18px;
+}
+
+.search button {
+    border: 1px solid #ccc;
+    border-left: 0;
+    border-radius: 0 20px 20px 0;
+    background: #f8f8f8;
+    color: #0f0f0f;
+    padding: 0 20px;
+}
+
+.signin {
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 8px 14px;
+    color: #065fd4;
+    font-weight: 500;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #7b1fa2;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Side wala menu */
+.layout {
+    display: flex;
+}
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    padding: 12px;
+    position: sticky;
+    top: 56px;
+    align-self: flex-start;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: #f2f2f2;
+}
+
+.sidebar a.active {
+    background: #f2f2f2;
+    font-weight: 700;
+}
+
+.sidebar span:first-child {
+    width: 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Videos ka grid */
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px 16px;
+}
+
+.thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e5e5e5;
+    display: block;
+}
+
+.card-info {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.card-info h4 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.muted {
+    color: #606060;
+    font-size: 14px;
+}
+
+.error {
+    color: #c00;
+}
+
+/* Watch page, buttons, forms */
+video {
+    width: 100%;
+    max-height: 70vh;
+    background: #000;
+    border-radius: 12px;
+}
+
+input,
+textarea {
+    padding: 11px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #065fd4;
+}
+
+button {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 20px;
+    background: #0f0f0f;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+}
+
+.form {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+}
+
+.form h2 {
+    margin: 0;
+    text-align: center;
+}
+
+.form a {
+    color: #065fd4;
+    text-align: center;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .sidebar {
+        width: 76px;
+        padding: 4px;
+    }
+
+    .sidebar a {
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 2px;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .navbar {
+        gap: 8px;
+        padding: 0 8px;
+    }
+
+    .logo-text,
+    .upload-link {
+        display: none;
+    }
+
+    main {
+        padding: 12px;
+    }
+}
+
+/* Night mode */
+body.dark {
+    background: #0f0f0f;
+    color: #f1f1f1;
+    color-scheme: dark;
+}
+
+.dark .navbar {
+    background: #0f0f0f;
+}
+
+.dark .icon-btn {
+    background: transparent;
+    color: #f1f1f1;
+}
+
+.dark .icon-btn:hover,
+.dark .sidebar a:hover,
+.dark .sidebar a.active {
+    background: #272727;
+}
+
+.dark input,
+.dark textarea {
+    background: #121212;
+    color: #f1f1f1;
+    border-color: #303030;
+}
+
+.dark .search button {
+    background: #222;
+    color: #f1f1f1;
+    border-color: #303030;
+}
+
+.dark button:not(.icon-btn) {
+    background: #f1f1f1;
+    color: #0f0f0f;
+}
+
+.dark .search button:not(.icon-btn) {
+    background: #222;
+    color: #f1f1f1;
+}
+
+.dark .muted {
+    color: #aaa;
+}
+
+.dark .form,
+.dark .signin {
+    border-color: #303030;
+}
+
+.dark .signin,
+.dark .form a {
+    color: #3ea6ff;
+}
+
+.dark .thumb {
+    background: #272727;
+}
