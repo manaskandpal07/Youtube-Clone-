@@ -13,8 +13,8 @@ export default function Register() {
         try {
             await authenticate('register', Object.fromEntries(new FormData(e.target)));
             navigate('/');
-        } catch {
-            setError('Sign up failed. This email may already be used.');
+        } catch (err) {
+            setError(err?.response?.data?.message || 'Sign up failed. Please check your details and try again.');
         }
     };
 
