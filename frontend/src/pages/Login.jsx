@@ -17,7 +17,8 @@ export default function Login() {
             await authenticate('login', Object.fromEntries(new FormData(e.target)));
             navigate('/');
         } catch (err) {
-            setError(err?.response?.data?.message || 'Login failed. Check your email and password.');
+            const message = err?.response?.data?.message;
+            setError(message || 'Server temporarily unavailable. Wait 10 seconds and try again.');
         } finally {
             setLoading(false);
         }

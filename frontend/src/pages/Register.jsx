@@ -17,7 +17,11 @@ export default function Register() {
             await authenticate('register', Object.fromEntries(new FormData(e.target)));
             navigate('/');
         } catch (err) {
-            setError(err?.response?.data?.message || 'Sign up failed. Please check your details and try again.');
+            const message = err?.response?.data?.message;
+            setError(
+                message ||
+                'Server temporarily unavailable. Wait 10 seconds and try again.'
+            );
         } finally {
             setLoading(false);
         }
