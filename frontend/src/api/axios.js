@@ -1,7 +1,10 @@
 // One place to talk to the backend
 import axios from 'axios';
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+  timeout: 15000,
+});
 
 // Attach the login token to every request
 api.interceptors.request.use((config) => {
